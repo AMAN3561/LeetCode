@@ -37,11 +37,33 @@ public:
         dp[idx] = ways;
         return dp[idx];
     }
+    int solveUsingTABULATIONSO(string& s){
+        vector<int> dp(s.length()+1, 0);
+        dp[s.length()] = 1;
+        for(int i = s.length()-1; i>=0; i--){
+            if(s[i] == '0') {
+                dp[i] = 0;
+                continue;
+            }
+            int ways =  dp[i+1];
+
+            // taking s[idx] & s[idx+1]:
+            if(i+1 < s.length()){
+                int n = (s[i] - '0') * 10 + (s[i+1] - '0');
+                if(n >= 10 && n <= 26){
+                    ways += dp[i+2];
+                }
+            }
+            dp[i] = ways;
+        }
+        return dp[0];
+    }
     int numDecodings(string s) {
         int idx = 0;
         vector<int> dp(s.length(), -1);
         // int ans = solveUsingRec(s, idx);
-        int ans = solveUsingMEMO(s, idx, dp);
+        // int ans = solveUsingMEMO(s, idx, dp);
+        int ans = solveUsingTABULATIONSO(s);
         return ans;
     }
 };
