@@ -37,7 +37,7 @@ public:
         dp[idx] = ways;
         return dp[idx];
     }
-    int solveUsingTABULATIONSO(string& s){
+    int solveUsingTABULATION(string& s){
         vector<int> dp(s.length()+1, 0);
         dp[s.length()] = 1;
         for(int i = s.length()-1; i>=0; i--){
@@ -58,11 +58,34 @@ public:
         }
         return dp[0];
     }
+    int solveUsingTABULATIONSO(string& s){
+        int curr = 0; // dp[i]
+        int next1 = 1;  // dp[i+1]
+        int next2 = 0;  // dp[i+2]
+        for(int i = s.length()-1; i>=0; i--){
+            int ways =  next1;
+
+            // taking s[idx] & s[idx+1]:
+            if(i+1 < s.length()){
+                int n = (s[i] - '0') * 10 + (s[i+1] - '0');
+                if(n >= 10 && n <= 26){
+                    ways += next2;
+                }
+            }
+            curr = s[i] == '0' ? 0 : ways;
+
+            // shifting:
+            next2 = next1; 
+            next1 = curr;
+        }
+        return next1;
+    }
     int numDecodings(string s) {
         int idx = 0;
-        vector<int> dp(s.length(), -1);
+        // vector<int> dp(s.length(), -1);
         // int ans = solveUsingRec(s, idx);
         // int ans = solveUsingMEMO(s, idx, dp);
+        // int ans = solveUsingTABULATION(s);
         int ans = solveUsingTABULATIONSO(s);
         return ans;
     }
