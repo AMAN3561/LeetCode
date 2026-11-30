@@ -74,6 +74,37 @@ public:
         }
         return curr[totalsum];
     }
+    int solve_M2Rec(vector<int>& stones, int idx, int sum){
+        // the sum is summation of g1 -> g1- group1.
+        if(idx == stones.size()){
+            int g1sum = sum;
+            int g2sum = totalsum - g1sum;
+            return abs(g1sum-g2sum);
+        }
+        // 1 case of Rec: 
+        int inc = solve_M2Rec(stones, idx+1, sum+stones[idx]);
+        int exc = solve_M2Rec(stones, idx+1, sum);
+
+        return min(inc, exc);
+    }
+    int solve_M2MEMO(vector<int>& stones, int idx, int sum, vector<vector<int>>& dp){
+        // the sum is summation of g1 -> g1- group1.
+        if(idx == stones.size()){
+            int g1sum = sum;
+            int g2sum = totalsum - g1sum;
+            return abs(g1sum-g2sum);
+        }
+        if(dp[idx][sum] != -1){
+            return dp[idx][sum];
+        }
+        // 1 case of Rec: 
+        int inc = solve_M2MEMO(stones, idx+1, sum+stones[idx], dp);
+        int exc = solve_M2MEMO(stones, idx+1, sum, dp);
+
+        int ans = min(inc, exc);
+        dp[idx][sum] = ans;
+        return dp[idx][sum];
+    }
     int lastStoneWeightII(vector<int>& stones) {
         int sum = 0;
         int idx = 0;
@@ -83,7 +114,9 @@ public:
         // int ans = solveUsingRec(stones, sum, idx);
         // int ans = solveUsingMEMO(stones, idx, sum, dp);
         // int ans = solveUsingTABULATION(stones, idx, sum);
-        int ans = solveUsingTABULATIONSO(stones, idx, sum);
+        // int ans = solveUsingTABULATIONSO(stones, idx, sum);
+        // int ans = solve_M2Rec(stones, idx, sum);
+        int ans = solve_M2MEMO(stones, idx, sum, dp);
         return ans;
     }
 };
