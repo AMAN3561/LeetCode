@@ -36,8 +36,8 @@ public:
     int solveUsingTABULATION(vector<int>& stones, int idx, int sum){
         vector<vector<int>> dp(stones.size()+1, vector<int>(2*totalsum+1, 0));
 
-        for(int sum = -totalsum; sum<=totalsum; sum++){
-            dp[stones.size()][sum+totalsum] = sum < 0 ? INT_MAX : sum;
+        for(int S = -totalsum; S<=totalsum; S++){
+            dp[stones.size()][S+totalsum] = S < 0 ? INT_MAX : S;
         }
         for(int i = stones.size()-1; i>=0; i--){
             for(int j = totalsum; j>= -totalsum; j--){
