@@ -53,6 +53,27 @@ public:
         }
         return dp[0][totalsum];
     }
+    int solveUsingTABULATIONSO(vector<int>& stones, int idx, int sum){
+        vector<int> curr(2*totalsum+1, 0);
+        vector<int> next(2*totalsum+1, 0);
+        for(int S = -totalsum; S<=totalsum; S++){
+            next[S+totalsum] = S < 0 ? INT_MAX : S;
+        }
+        for(int i = stones.size()-1; i>=0; i--){
+            for(int j = totalsum; j>= -totalsum; j--){
+                int positive = INT_MAX, negative = INT_MAX;
+                if(j+stones[i] <= totalsum){
+                    positive = next[totalsum + j + stones[i]];
+                }
+                if(j-stones[i] >= -totalsum){
+                    negative = next[totalsum + j - stones[i]];
+                }
+                curr[j+totalsum] = min(positive, negative);
+            }
+            next = curr;
+        }
+        return curr[totalsum];
+    }
     int lastStoneWeightII(vector<int>& stones) {
         int sum = 0;
         int idx = 0;
@@ -61,7 +82,8 @@ public:
         vector<vector<int>> dp(n+1, vector<int>(2*totalsum+1, -1));
         // int ans = solveUsingRec(stones, sum, idx);
         // int ans = solveUsingMEMO(stones, idx, sum, dp);
-        int ans = solveUsingTABULATION(stones, idx, sum);
+        // int ans = solveUsingTABULATION(stones, idx, sum);
+        int ans = solveUsingTABULATIONSO(stones, idx, sum);
         return ans;
     }
 };
