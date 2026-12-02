@@ -302,6 +302,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0013-roman-to-integer](https://github.com/AMAN3561/LeetCode/tree/master/0013-roman-to-integer) |
 | [0048-rotate-image](https://github.com/AMAN3561/LeetCode/tree/master/0048-rotate-image) |
 | [0050-powx-n](https://github.com/AMAN3561/LeetCode/tree/master/0050-powx-n) |
+| [0062-unique-paths](https://github.com/AMAN3561/LeetCode/tree/master/0062-unique-paths) |
 | [0066-plus-one](https://github.com/AMAN3561/LeetCode/tree/master/0066-plus-one) |
 | [0069-sqrtx](https://github.com/AMAN3561/LeetCode/tree/master/0069-sqrtx) |
 | [0070-climbing-stairs](https://github.com/AMAN3561/LeetCode/tree/master/0070-climbing-stairs) |
@@ -433,6 +434,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0045-jump-game-ii](https://github.com/AMAN3561/LeetCode/tree/master/0045-jump-game-ii) |
 | [0053-maximum-subarray](https://github.com/AMAN3561/LeetCode/tree/master/0053-maximum-subarray) |
 | [0055-jump-game](https://github.com/AMAN3561/LeetCode/tree/master/0055-jump-game) |
+| [0062-unique-paths](https://github.com/AMAN3561/LeetCode/tree/master/0062-unique-paths) |
 | [0070-climbing-stairs](https://github.com/AMAN3561/LeetCode/tree/master/0070-climbing-stairs) |
 | [0072-edit-distance](https://github.com/AMAN3561/LeetCode/tree/master/0072-edit-distance) |
 | [0085-maximal-rectangle](https://github.com/AMAN3561/LeetCode/tree/master/0085-maximal-rectangle) |
@@ -1186,6 +1188,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Combinatorics
 |  |
 | ------- |
+| [0062-unique-paths](https://github.com/AMAN3561/LeetCode/tree/master/0062-unique-paths) |
 | [1569-number-of-ways-to-reorder-array-to-get-same-bst](https://github.com/AMAN3561/LeetCode/tree/master/1569-number-of-ways-to-reorder-array-to-get-same-bst) |
 ## Fermat's Little Theorem
 |  |
