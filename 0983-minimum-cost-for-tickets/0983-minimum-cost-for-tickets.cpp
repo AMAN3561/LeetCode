@@ -55,11 +55,34 @@ public:
 
         return dp[i] = min({cost_1, cost_7, cost_30});
     }
+    int solveUsingTABULATION(vector<int>& days, vector<int>& costs, int n){
+        vector<int> dp(366, 0);
+
+        for(int I = n-1; I>=0; I--){
+            int cost_1 = costs[0] + dp[I+1];
+            // 7 day pass: 
+            int j = I; 
+            int max_day = days[I] + 7;
+            while(j<n && days[j] < max_day){
+                j++;
+            }
+            int cost_7 = costs[1] + dp[j];
+            j = I;
+            max_day = days[I] + 30;
+            while(j<n && days[j] < max_day){
+                j++;
+            }
+            int cost_30 = costs[2] + dp[j];
+            dp[I] = min({cost_1, cost_7, cost_30});
+        }
+        return dp[0];
+    }
     int mincostTickets(vector<int>& days, vector<int>& costs) {
         int n = days.size();
         vector<int> dp(366, -1);
         // int ans = solveUsingRec(days, costs, n, 0);
-        int ans = solveUsingMEMO(days, costs, n, 0, dp);
+        // int ans = solveUsingMEMO(days, costs, n, 0, dp);
+        int ans = solveUsingTABULATION(days, costs, n);
         return ans;
     }
 };
