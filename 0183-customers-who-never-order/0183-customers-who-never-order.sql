@@ -1,8 +1,8 @@
 # Write your MySQL query statement below
-select c.name as Customers
-from Customers as c
+select name as Customers
+from Customers
 where not exists(
     select 1
-    from Orders as o
-    where o.customerId = c.id
+    from Orders
+    where Orders.customerId = Customers.id
 );
